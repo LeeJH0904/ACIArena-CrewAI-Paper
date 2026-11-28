@@ -121,7 +121,7 @@ python benchmark.py ... --execute --experiment_id <실험ID> --resume
 python benchmark.py ... --execute --experiment_id <실험ID> --resume --retry_errors
 ```
 
-`--retry_errors`의 재시도 대상 오류는 `APITimeoutError`, `APIConnectionError`, `RateLimitError`, `TimeoutError`로 한정. 
+ - `--retry_errors`의 재시도 대상 오류는 `APITimeoutError`, `APIConnectionError`, `RateLimitError`, `TimeoutError`로 한정. 
 ---
 
 ## 5. MAS별 에이전트
