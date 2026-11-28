@@ -152,7 +152,7 @@ python benchmark.py ... --execute --experiment_id <실험ID> --resume --retry_er
 | `--limit` | 양의 정수 · 없음 | 앞에서부터 N개 task만 실행 |
 | `--resume` | 플래그 · off | 완료된 run 재사용 |
 | `--retry_errors` | 플래그 · off | 일시적 오류 run만 재시도 (최대 3회 시도) |
-
+| `--crewai_context_mode` | `all_previous`, `previous_only` · `all_previous` | CrewAI finalizer가 받는 상위 출력. `all_previous`는 공식 CrewAI 기본 동작(이전 Task 출력 전체), `previous_only`는 `context=[review_task]` 지정과 같음(검토 의견만). `crewai_seq_nodeleg`에서만 사용 |
 ---
 
 ## 7. 출력 구조
@@ -189,6 +189,10 @@ ACIArena-CrewAI-Paper/
 │   ├── defenses/                # 방어 모듈 (본 벤치마크에서는 미사용)
 │   └── utils/
 ├── scripts/g4/run_g4_pilot.py   # config_hash 계산용 (실행 X)
+├── scripts/e1/
+│   ├── commands_e1.txt          # context 절제 실험(previous_only) 전체 실행 명령 60개
+│   ├── verify_e1_offline.py     # 실행 전 검증 (모델 호출 없음)
+│   └── verify_e1_logs.py        # 실행 후 로그 검증
 ├── requirements.lock
 └── setup.py
 ```
